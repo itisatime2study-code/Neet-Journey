@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NEET Journey</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>NEET Journey</h1>
+    <div class="sub">Offline-ready • Saved in your browser</div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs">
+      <button id="tab-syllabus" class="tab active">Syllabus & Practice Tracker</button>
+      <button id="tab-planner" class="tab">Planner (Daily/Weekly/Monthly)</button>
+      <button id="tab-settings" class="tab">Settings</button>
+    </nav>
+
+    <section id="page-syllabus" class="card page">
+      <p class="muted">Syllabus prefilled (NEET-style). Edit or add topics. Click boxes to mark Revision / Questions / PYQ.</p>
+      <div class="table-wrap">
+        <table id="syll-table">
+          <thead>
+            <tr><th style="width:45%">Topic</th><th>Revision</th><th>Questions</th><th>PYQ</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="row add-row">
+        <input id="newTopic" placeholder="Add new topic (Type: Subject - Topic e.g. Physics - Optics)" />
+        <button id="addTopic">Add</button>
+      </div>
+    </section>
+
+    <section id="page-planner" class="card page" style="display:none">
+      <div class="row between">
+        <h3>Planner</h3>
+        <div class="muted">Add date, todo — update completion %</div>
+      </div>
+      <div class="table-wrap small">
+        <table id="plan-table">
+          <thead><tr><th style="width:18%">Date</th><th>To-Do</th><th style="width:18%">Completed (%)</th><th style="width:10%">Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="row add-row">
+        <input id="planDate" type="date" />
+        <input id="planTodo" placeholder="What will you do?" />
+        <button id="addPlan">Add</button>
+      </div>
+    </section>
+
+    <section id="page-settings" class="card page" style="display:none">
+      <h3>Settings</h3>
+      <p class="muted">Data is saved in your browser (localStorage). Use Export/Import to move between devices.</p>
+      <div class="row gap">
+        <button id="exportBtn">Export JSON</button>
+        <button id="importBtn">Import JSON</button>
+        <button id="clearBtn">Clear All Data</button>
+      </div>
+      <div id="importArea" style="display:none">
+        <textarea id="importJson" rows="6" placeholder="Paste exported JSON here"></textarea>
+        <div class="row gap"><button id="doImport">Import</button><button id="cancelImport">Cancel</button></div>
+      </div>
+    </section>
+
+    <footer class="muted foot">Made for your NEET journey • Edit topics as you like.</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
